@@ -25,14 +25,14 @@
 
 ### 二、设备配置和主要名词解释 ###
 
-Job: 一次单独的测试任务，针对一台机器，运行一组测试并报告结果。
-Device Type: 用以区分 Lava 语义上的设备类型。目前我们用同一种方式启动的设备均用 x86_skip_ipxe。
-Hostname: 主机名。需要与 /etc/lava-dispatcher/devices/ 内的主机名对应，和 DHCP 中的设置无关。
-Tag: 用于标记测试设备的特征，用以寻找特定的设备运行 Job。可以考虑如下方案：
-测试类别，如 ethernet、wireless、video 等
-设备、驱动类别，如 video_nvidia、video_catalyst、wireless_b43 等
-iPXE Stage1: iPXE 核心，由 dnsmasq 通过 DHCP 下发。Stage1 文件 undionly.kpxe 是从 iPXE 源码编译得到。今后如需使用 Serial 连接，这个核心需要重编译以添加 Serial 支持（iPXE 官网有指导）
-iPXE Stage2: iPXE 启动后再次 DHCP 时得到的脚本，由 Lava 写入（参见前方测试流程简介）并由 dnsmasq 下发。每台机器每次 Job 所对应的 Stage2 脚本均不同，访问路径中以 IP 地址区分以避免冲突。
+* Job: 一次单独的测试任务，针对一台机器，运行一组测试并报告结果。
+* Device Type: 用以区分 Lava 语义上的设备类型。目前我们用同一种方式启动的设备均用 x86_skip_ipxe。
+* Hostname: 主机名。需要与 /etc/lava-dispatcher/devices/ 内的主机名对应，和 DHCP 中的设置无关。
+* Tag: 用于标记测试设备的特征，用以寻找特定的设备运行 Job。可以考虑如下方案：
+ * 测试类别，如 ethernet、wireless、video 等
+ * 设备、驱动类别，如 video_nvidia、video_catalyst、wireless_b43 等
+* iPXE Stage1: iPXE 核心，由 dnsmasq 通过 DHCP 下发。Stage1 文件 undionly.kpxe 是从 iPXE 源码编译得到。今后如需使用 Serial 连接，这个核心需要重编译以添加 Serial 支持（iPXE 官网有指导）
+* iPXE Stage2: iPXE 启动后再次 DHCP 时得到的脚本，由 Lava 写入（参见前方测试流程简介）并由 dnsmasq 下发。每台机器每次 Job 所对应的 Stage2 脚本均不同，访问路径中以 IP 地址区分以避免冲突。
 
 
 ## 任务触发 ##
